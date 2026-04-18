@@ -51,47 +51,44 @@ int	find_newline(char *str)
 	}
 	return (-1);
 }
-void	*ft_memcpy(void *dest, const void *src, size_t n)
-{
-	size_t				i;
-	unsigned char		*str1;
-	const unsigned char	*str2;
 
-	if (n == 0)
-		return (dest);
-	str1 = (unsigned char *)dest;
-	str2 = (const unsigned char *)src;
+char	*ft_substr(char const *s, unsigned int start, size_t len)
+{
+	char	*tab;
+	size_t	i;
+	size_t	slen;
+
+	if (!s)
+		return (NULL);
+	slen = ft_strlen(s);
+	if (start >= (unsigned int)slen)
+		return (ft_strdup(""));
+	if (len > slen - start)
+		len = slen - start;
 	i = 0;
-	while (i < n)
+	tab = malloc(len + 1);
+	if (!tab)
+		return (NULL);
+	while ( s[start] && i < len)
 	{
-		str1[i] = str2[i];
+		tab[i] = s[start];
+		start++;
 		i++;
 	}
-	return (dest);
+	tab[i] = 0;
+	return (tab);
 }
-void	*ft_memmove(void *dest, const void *src, size_t n)
-{
-	size_t				i;
-	unsigned char		*str1;
-	const unsigned char	*str2;
 
-	if (n == 0)
-		return (dest);
-	str1 = (unsigned char *)dest;
-	str2 = (const unsigned char *)src;
-	if (str1 < str2)
-	{
-		i = 0;
-		while (i < n)
-		{
-			str1[i] = str2[i];
-			i++;
-		}
-	}
-	else
-	{
-		while (n--)
-			str1[n] = str2[n];
-	}
-	return (dest);
+char	*ft_strdup(const char *s)
+{
+	char	*str;
+	size_t	len;
+
+	len = ft_strlen(s);
+	str = (char *)malloc(len + 1);
+	if (str == NULL)
+		return (NULL);
+	ft_memmove(str, s, len);
+	str[len] = 0;
+	return (str);
 }

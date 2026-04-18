@@ -11,21 +11,29 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include <fcntl.h>
 #include "get_next_line.h"
 
-char	*extract_line(char *str, char *buffer, int new_line_pos)
+char	*extract_line(char *str, char *buffer, int new_line_index)
 {
 	char	*result;
+	char	*index_after_newline;
+	size_t	len_str_after_newline;
+	char	*old_str;
 
+	index_after_newline = &str[new_line_index + 1];
+	len_str_after_newline = ft_strlen(index_after_newline);
 	free(buffer);
-	result = malloc(new_line_pos + 2);
+	result = ft_substr(str, 0, new_line_index + 1);
 	if (!result)
 		return (NULL);
-	ft_memcpy(result, str, new_line_pos + 1);
-	result[new_line_pos + 1] = '\0';
-	ft_memmove(str, &str[new_line_pos + 1], ft_strlen(str) + 1);
+	old_str = str;
+	str = ft_substr(str,new_line_index + 1, len_str_after_newline);
+	free(old_str);
 	return (result);
+
 }
+
 char	*end_or_error(ssize_t bytes_read, char *buffer, char **str)
 {
 	char	*result;
@@ -74,3 +82,4 @@ char	*get_next_line(int fd)
 	}
 	return (end_or_error(bytes_read, buffer, &str));
 }
+
