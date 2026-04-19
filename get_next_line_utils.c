@@ -52,43 +52,23 @@ int	find_newline(char *str)
 	return (-1);
 }
 
-char	*ft_substr(char const *s, unsigned int start, size_t len)
+void	*ft_memcpy(void *dest, const void *src, size_t n)
 {
-	char	*tab;
-	size_t	i;
-	size_t	slen;
+	size_t				i;
+	unsigned char		*str1;
+	const unsigned char	*str2;
 
-	if (!s)
+	if (!dest && !src)
 		return (NULL);
-	slen = ft_strlen(s);
-	if (start >= (unsigned int)slen)
-		return (ft_strdup(""));
-	if (len > slen - start)
-		len = slen - start;
+	if (n == 0)
+		return (dest);
+	str1 = (unsigned char *)dest;
+	str2 = (const unsigned char *)src;
 	i = 0;
-	tab = malloc(len + 1);
-	if (!tab)
-		return (NULL);
-	while ( s[start] && i < len)
+	while (i < n)
 	{
-		tab[i] = s[start];
-		start++;
+		str1[i] = str2[i];
 		i++;
 	}
-	tab[i] = 0;
-	return (tab);
-}
-
-char	*ft_strdup(const char *s)
-{
-	char	*str;
-	size_t	len;
-
-	len = ft_strlen(s);
-	str = (char *)malloc(len + 1);
-	if (str == NULL)
-		return (NULL);
-	ft_memmove(str, s, len);
-	str[len] = 0;
-	return (str);
+	return (dest);
 }
