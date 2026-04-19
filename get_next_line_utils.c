@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   get_next_line_utils.c                              :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: lscheirm <lscheirm@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/04/19 04:00:13 by lscheirm          #+#    #+#             */
+/*   Updated: 2026/04/19 04:00:13 by lscheirm         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "get_next_line.h"
 
 char	*ft_strjoin(char const *s1, char const *s2)
@@ -36,7 +48,7 @@ size_t	ft_strlen(const char *s)
 		i++;
 	return (i);
 }
-int	find_newline(char *str)
+int	find_newline_char(char *str)
 {
 	size_t	i;
 
