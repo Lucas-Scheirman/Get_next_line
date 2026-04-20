@@ -6,7 +6,7 @@
 /*   By: lscheirm <lscheirm@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/19 04:00:13 by lscheirm          #+#    #+#             */
-/*   Updated: 2026/04/19 04:00:13 by lscheirm         ###   ########.fr       */
+/*   Updated: 2026/04/20 18:32:36 by lscheirm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,7 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	str[i] = 0;
 	return (str);
 }
+
 size_t	ft_strlen(const char *s)
 {
 	size_t	i;
@@ -48,6 +49,7 @@ size_t	ft_strlen(const char *s)
 		i++;
 	return (i);
 }
+
 int	find_newline_char(char *str)
 {
 	size_t	i;
@@ -64,23 +66,52 @@ int	find_newline_char(char *str)
 	return (-1);
 }
 
-void	*ft_memcpy(void *dest, const void *src, size_t n)
+char	*return_line(char *line, char *buffer)
 {
-	size_t				i;
-	unsigned char		*str1;
-	const unsigned char	*str2;
+	size_t	new_line_index_line;
+	size_t	i;
+	size_t	index_after_new_line_buffer;
 
-	if (!dest && !src)
-		return (NULL);
-	if (n == 0)
-		return (dest);
-	str1 = (unsigned char *)dest;
-	str2 = (const unsigned char *)src;
+	new_line_index_line = find_newline_char(line) + 1;
+	index_after_new_line_buffer = find_newline_char(buffer) + 1;
 	i = 0;
-	while (i < n)
+	while (line[new_line_index_line])
 	{
-		str1[i] = str2[i];
+		line[new_line_index_line] = '\0';
+		new_line_index_line++;
+	}
+	while (buffer[index_after_new_line_buffer])
+	{
+		buffer[i] = buffer[index_after_new_line_buffer];
+		index_after_new_line_buffer++;
 		i++;
 	}
-	return (dest);
+	buffer[i] = '\0';
+	return (line);
+}
+
+char	*find_newline(ssize_t bytes_read, char *buffer, int fd)
+{
+	char	*line;
+	char	*old_line;
+
+	line = NULL;
+	while (bytes_read > 0)
+	{
+		old_line = line;
+		line = ft_strjoin(line, buffer);
+		free(old_line);
+		if (!(line))
+			return (NULL);
+		if (find_newline_char(line) != (-1))
+			return (return_line(line, buffer));
+		bytes_read = read(fd, buffer, BUFFER_SIZE);
+		if (bytes_read == -1)
+		{
+			free(line);
+			return (NULL);
+		}
+		buffer[bytes_read] = '\0';
+	}
+	return (line);
 }
