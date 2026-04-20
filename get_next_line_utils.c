@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line_utils.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lscheirm <lscheirm@student.42.fr>          +#+  +:+       +#+        */
+/*   By: lscheirm <lscheirm@student.42.be>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/04/19 04:00:13 by lscheirm          #+#    #+#             */
-/*   Updated: 2026/04/20 18:32:36 by lscheirm         ###   ########.fr       */
+/*   Created: 2026/04/21 00:34:14 by lscheirm          #+#    #+#             */
+/*   Updated: 2026/04/21 00:34:17 by lscheirm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,17 +68,17 @@ int	find_newline_char(char *str)
 
 char	*return_line(char *line, char *buffer)
 {
-	size_t	new_line_index_line;
+	size_t	index_after_new_line_line;
 	size_t	i;
 	size_t	index_after_new_line_buffer;
 
-	new_line_index_line = find_newline_char(line) + 1;
+	index_after_new_line_line = find_newline_char(line) + 1;
 	index_after_new_line_buffer = find_newline_char(buffer) + 1;
 	i = 0;
-	while (line[new_line_index_line])
+	while (line[index_after_new_line_line])
 	{
-		line[new_line_index_line] = '\0';
-		new_line_index_line++;
+		line[index_after_new_line_line] = '\0';
+		index_after_new_line_line++;
 	}
 	while (buffer[index_after_new_line_buffer])
 	{

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.h                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lscheirm <lscheirm@student.42.fr>          +#+  +:+       +#+        */
+/*   By: lscheirm <lscheirm@student.42.be>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/04/20 17:40:10 by lscheirm          #+#    #+#             */
-/*   Updated: 2026/04/20 17:40:14 by lscheirm         ###   ########.fr       */
+/*   Created: 2026/04/21 00:34:39 by lscheirm          #+#    #+#             */
+/*   Updated: 2026/04/21 00:34:42 by lscheirm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,6 @@
 
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 42
-# endif
-# if BUFFER_SIZE <= 0 || BUFFER_SIZE > 0x7ffff000
-#  error "Invalid buffer size"
 # endif
 
 # include <stdlib.h>

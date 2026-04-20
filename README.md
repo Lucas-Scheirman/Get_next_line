@@ -1,4 +1,4 @@
-*This project has been created as part of the 42 curriculum by [ton_login].*
+*Ce projet a été créé dans le cadre du cursus 42 par lscheirm.*
 
 # get_next_line
 
@@ -26,6 +26,8 @@ Si le flag n'est pas fourni, une valeur par défaut sera utilisée (définie dan
 
 ### Utilisation
 
+Pour tester la fonction, vous pouvez compiler avec un `main` qui ouvre un fichier et appelle `get_next_line` en boucle :
+
 ```c
 #include "get_next_line.h"
 #include <fcntl.h>
@@ -36,7 +38,7 @@ int main(void)
     int     fd;
     char    *line;
 
-    fd = open("fichier.txt", O_RDONLY);
+    fd = open("test.txt", O_RDONLY);
     while ((line = get_next_line(fd)) != NULL)
     {
         printf("%s", line);
@@ -47,42 +49,20 @@ int main(void)
 }
 ```
 
-### Fichiers à soumettre
-
-| Fichier                    | Rôle                                      |
-|---------------------------|-------------------------------------------|
-| `get_next_line.c`         | Fonction principale                       |
-| `get_next_line_utils.c`   | Fonctions utilitaires                     |
-| `get_next_line.h`         | Header (prototype + define BUFFER_SIZE)   |
+```bash
+cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 main.c get_next_line.c get_next_line_utils.c
+./a.out
+```
 
 ---
 
 ## Algorithme
 
-### Principe général
+J'utilise comme buffer la variable statique. Je concatène dans une variable temporaire le contenu du buffer et le contenu de cette ligne temporaire au fil des exécutions, en recherchant dans cette concaténation un `\n`. Si je le trouve, je place des `\0` dans cette ligne temporaire pour éviter les fuites mémoire et pour retourner la bonne ligne.
 
-L'algorithme repose sur une **variable statique** (`stash`) qui conserve le contenu lu mais pas encore retourné entre les appels successifs à `get_next_line`.
+Je fais en sorte de copier ce qui se trouve après le `\n` dans le buffer : je copie ce contenu au début du buffer en le terminant par un `\0`, afin de conserver le reste pour le prochain appel et de l'utiliser pour faire apparaître la prochaine ligne.
 
-### Étapes détaillées
-
-1. **Lecture dans le buffer** : À chaque appel, `read()` lit au plus `BUFFER_SIZE` octets depuis le file descriptor et stocke le résultat dans un buffer temporaire.
-
-2. **Accumulation dans la variable statique** : Le contenu du buffer est concaténé à la variable statique `stash` via `ft_strjoin`, qui alloue une nouvelle chaîne combinant l'ancien contenu et le nouveau. Ce mécanisme est nécessaire car une seule lecture peut ne pas suffire pour atteindre un `\n`.
-
-3. **Détection du `\n`** : Après chaque `read`, on vérifie si `stash` contient un caractère `\n`. Dès qu'il est trouvé, on arrête de lire.
-
-4. **Extraction de la ligne** : Une fois le `\n` détecté (ou la fin de fichier atteinte), on copie la portion de `stash` jusqu'au `\n` inclus grâce à `ft_substr` (ou équivalent). C'est cette chaîne qui est retournée.
-
-5. **Mise à jour de la variable statique** : Le contenu déjà retourné est retiré de `stash` via `ft_memmove` (ou une recopie équivalente), afin que le prochain appel reprenne là où le précédent s'est arrêté, sans redondance.
-
-6. **Fin de fichier** : Quand `read` retourne 0 et qu'il ne reste rien dans `stash`, la fonction retourne `NULL`.
-
-### Justification des choix
-
-- **Variable statique** : c'est le seul moyen autorisé (sans variable globale) de conserver un état persistant entre les appels.
-- **Concaténation progressive** : puisque le `\n` peut se trouver à cheval sur deux lectures, il est indispensable d'accumuler les lectures avant de trancher.
-- **Lecture minimale** : on s'arrête dès qu'un `\n` est trouvé dans `stash`, conformément à la contrainte du sujet de lire le moins possible à chaque appel.
-- **Gestion des `free`** : chaque `strjoin` alloue une nouvelle chaîne ; l'ancienne doit être libérée immédiatement pour éviter les fuites mémoire. De même, en cas de retour `-1` de `read` ou de `malloc` échoué, `stash` est libéré et mis à `NULL`.
+Je vérifie bien après chaque appel de `read` s'il y a eu une erreur en vérifiant si la valeur retournée vaut `-1`, et en libérant la mémoire le cas échéant. Enfin, je retourne bien une chaîne qui ne se termine pas par `\n` s'il n'y en a pas, en retournant ce qui reste dans le buffer.
 
 ---
 
